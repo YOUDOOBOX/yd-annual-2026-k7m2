@@ -153,15 +153,22 @@ body{display:flex;align-items:center;justify-content:center;gap:30px;padding:24p
 .grow-path{fill:none;stroke:#FFB3C6;stroke-width:3;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320}
 .in .grow-path{animation:draw 1.6s .3s ease forwards}
 /* 歌单 */
-.playlist{margin-top:18px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
-.pl-head{display:flex;align-items:center;gap:13px;padding:15px 16px;background:linear-gradient(120deg,rgba(255,150,110,.2),rgba(180,120,255,.14))}
-.pl-head .cv{width:48px;height:48px;border-radius:11px;background:linear-gradient(135deg,#FFD9A8,#FF7E9D);display:flex;align-items:center;justify-content:center;font-size:22px}
-.pl-head b{font-size:14.5px;display:block}.pl-head span{font-size:10.5px;color:var(--dim)}
-.pl-item{display:flex;align-items:center;gap:13px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);opacity:0;transform:translateX(-18px)}
-.in .pl-item{animation:pop .55s both;animation-delay:var(--d)}
-.pl-item .idx{font-size:11px;color:var(--dim);width:18px;font-weight:700}
-.pl-item .tx{flex:1}.pl-item .tx b{font-size:13px;display:block}.pl-item .tx span{font-size:10.5px;color:var(--dim)}
-.pl-item .tag{font-size:10px;color:var(--ac);border:1px solid rgba(255,200,150,.25);padding:3px 8px;border-radius:99px}
+.up-stat{display:flex;align-items:center;gap:16px;margin:18px 0 2px;padding:15px 18px;border-radius:18px;border:1px solid rgba(150,230,190,.2);background:linear-gradient(120deg,rgba(120,220,170,.14),rgba(120,220,170,.03))}
+.up-stat .nums{font-family:var(--serif);font-weight:900;font-size:25px;color:#c9f5df;white-space:nowrap;line-height:1}
+.up-stat .nums small{font-size:12px;color:var(--dim);font-weight:500;margin-left:3px}
+.up-stat .nums .arr{color:#7fd6ac;margin:0 8px}
+.up-stat .ds{font-size:11.5px;line-height:1.7;color:var(--sub)}
+.utl{position:relative;margin:18px 0 0;padding-left:21px}
+.utl::before{content:"";position:absolute;left:5px;top:9px;bottom:9px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(127,214,172,.6),rgba(127,214,172,.08))}
+.uti{position:relative;padding:0 0 12px 2px}
+.uti:last-child{padding-bottom:0}
+.uti::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:#0c1f19;border:2.5px solid #7fd6ac;box-shadow:0 0 10px rgba(127,214,172,.55)}
+.uti .m{font-size:10px;font-weight:800;letter-spacing:.14em;color:#7fd6ac;margin:0 0 5px 2px}
+.ucard{display:flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);border-radius:14px;padding:11px 13px}
+.ucard .tx{flex:1;min-width:0}
+.ucard .tx b{font-size:13px;display:block;margin-bottom:3px}
+.ucard .tx span{font-size:10.5px;color:var(--dim);line-height:1.5}
+.ucard .tag{flex:0 0 auto;font-size:10px;color:#a9eccb;border:1px solid rgba(150,230,190,.28);padding:3px 9px;border-radius:99px;white-space:nowrap}
 /* 视频 */
 .vf{position:relative;margin:18px 0 6px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);cursor:pointer}
 .vf img{width:100%;height:218px;object-fit:cover;object-position:center 28%;display:block}
@@ -382,21 +389,21 @@ body{display:flex;align-items:center;justify-content:center;gap:30px;padding:24p
     <p class="p rv" style="--d:250ms;margin-top:14px">不用和别人比，按自己的节奏长大，就很好。</p>
   </section>
 
-  <!-- 11 更新歌单 -->
+  <!-- 11 上新时间线 -->
   <section class="scene" data-t="持续上新" style="--g:linear-gradient(170deg,#14302a,#0a1c18 60%,#050e0b)">
-    <div class="kick rv">年度上新清单</div>
-    <h2 class="h rv" style="--d:70ms">这一年，<br>盒子也<em>没闲着</em>。</h2>
-    <div class="playlist rv" style="--d:150ms">
-      <div class="pl-head">
-        <div class="cv">♫</div>
-        <div><b>2026 更新歌单</b><span>内容从 30 款，更新到 44 款</span></div>
-      </div>
-      <div class="pl-item" style="--d:220ms"><span class="idx">01</span><div class="tx"><b>运动体感新番</b><span>更多跑跳与协作玩法</span></div><span class="tag">NEW</span></div>
-      <div class="pl-item" style="--d:290ms"><span class="idx">02</span><div class="tx"><b>暑假体能季</b><span>跟着节奏动起来</span></div><span class="tag">夏</span></div>
-      <div class="pl-item" style="--d:360ms"><span class="idx">03</span><div class="tx"><b>国庆亲子周</b><span>一家人组队通关</span></div><span class="tag">秋</span></div>
-      <div class="pl-item" style="--d:430ms"><span class="idx">04</span><div class="tx"><b>冬日动脑月</b><span>益智内容持续更新</span></div><span class="tag">冬</span></div>
+    <div class="kick rv">内容上新记录</div>
+    <h2 class="h rv" style="--d:70ms">这一年，<br>盒子里的玩法<em>越来越多</em>。</h2>
+    <div class="up-stat rv" style="--d:150ms">
+      <div class="nums">30<span class="arr">→</span>44<small>款</small></div>
+      <div class="ds">新玩法、新专题、新赛季<br>这一年一直在更新</div>
     </div>
-    <p class="p rv" style="--d:500ms;margin-top:15px">明年，继续上新，不让盒子吃灰。</p>
+    <div class="utl">
+      <div class="uti rv" style="--d:210ms"><div class="m">春</div><div class="ucard"><div class="tx"><b>运动体感上新</b><span>更多跑跳与协作玩法</span></div><span class="tag">体感</span></div></div>
+      <div class="uti rv" style="--d:280ms"><div class="m">夏 · 暑假体能季</div><div class="ucard"><div class="tx"><b>跟着节奏动起来</b><span>假期运动专题上线</span></div><span class="tag">专题</span></div></div>
+      <div class="uti rv" style="--d:350ms"><div class="m">秋 · 国庆亲子周</div><div class="ucard"><div class="tx"><b>一家人组队通关</b><span>亲子协作玩法更新</span></div><span class="tag">亲子</span></div></div>
+      <div class="uti rv" style="--d:420ms"><div class="m">冬 · 动脑月</div><div class="ucard"><div class="tx"><b>益智内容持续更新</b><span>边玩边思考的新关卡</span></div><span class="tag">益智</span></div></div>
+    </div>
+    <p class="p rv" style="--d:500ms;margin-top:15px">明年也会继续更新，不让盒子吃灰。</p>
   </section>
 
   <!-- 12 线下 -->
